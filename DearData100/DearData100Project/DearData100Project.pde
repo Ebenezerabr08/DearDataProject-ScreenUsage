@@ -96,6 +96,48 @@ float getRingRadius(int ringIndex) {
   return -1; //if the ring index is not valid -1 is returned
 }
 
+// This method counts how many responses belong to a particular ring
+int countResponsesInRing(int ringIndex) {
+
+  int count = 0; // Stores the number of responses found
+
+  for (int i = 0; i < responses.size(); i++) {
+
+    int responseRing = getRingIndex(responses.get(i).Screen_Time);
+
+    if (responseRing == ringIndex) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+
+//this method is used to calculate the angle for each participant around the ring
+float getParticipantAngle(int position, int totalParticipants) {
+  float angle = TWO_PI * position / totalParticipants; //TWO_PI representes 360 degrees which is a total circle. and total participants represents all the participants being represented on the ring
+  return angle - HALF_PI; //subtracting HALF_PI allows us to rotate back to the starting position
+}
+
+//this method calculates the position of each participant and draws their circle
+void drawResponse(Response response, int position, int totalInRing){
+  //this line will identify which ring the partciipant belongs to
+  int ringIndex = getRingIndex(response.Screen_Time);
+  //this line calculates the radius of the ring
+  float radius =getRingRadius(ringIndex);
+  //this one will calculate the aprticipants angle aroudn the circle
+  float angle = getParticipantAngle(position, totalInRing);
+  //this will calculate the participants X and Y coordinates
+  float x = centreX + radius * cos(angle);
+  float y = centreY + radius * sin(angle);
+  
+  //drawing the circle for the participants
+  fill(0, 200, 255);
+  noStroke();
+  circle(x, y, 12);
+}
+
 // Here I'm creating a class to represent any survey response
 class Response {
   int response_Id; //declaring all the attributes of my class and their data type
