@@ -21,8 +21,11 @@ void draw () {
 
   noFill(); // Adding transparency to the circle
   stroke(0, 200, 255);
-  ellipse(centreX, centreY, 200, 200); // Drawing a circle at the centre of the canvas
-  ellipse(centreX, centreY, 350, 350); // Drawing a circle at the centre of the canvas
+ //my loop to draw all eight rings 
+  for (int  i =0; i<8; i++) {//starting at 0 circles up till 8 circles are draw
+    float radius = getRingRadius(i); //this calls the getRingRadius() method to determine the distances and radius' between the circles
+    ellipse(centreX, centreY, radius * 2, radius * 2); //multiplying the radius by two
+  }
 }
 
 // I created a method to read the data from the CSV
