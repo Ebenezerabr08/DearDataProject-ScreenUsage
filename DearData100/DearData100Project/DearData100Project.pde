@@ -24,7 +24,15 @@ void draw () {
  //my loop to draw all eight rings 
   for (int  i =0; i<8; i++) {//starting at 0 circles up till 8 circles are draw
     float radius = getRingRadius(i); //this calls the getRingRadius() method to determine the distances and radius' between the circles
-    ellipse(centreX, centreY, radius * 2, radius * 2); //multiplying the radius by two
+    int totalInRing = countResponsesInRing(i); //this will count how many paticipants belong to this ring 
+    ellipse(centreX, centreY, radius * 2, radius * 2); //this draws one of the eight  rings on my canvas
+    
+  }
+  for (int ring = 0; ring < 8; ring++){ //starting from the first ring the program will work up to the 8th ring to determine where a participant belongs. 
+    int totalInRing = countResponsesInRing(ring); //calling the method whilst int totalRing will tell the method being called hopw many participants have been found.
+    int position = 0; //this creates a counter to determine where on the ring each participant is placed  first participant is position 0 second is 1...
+    for (int j = 0; j< responses.size(); j++){; //creates an interger called j set its to 0 and repeats the loop while j is smaller than the number of responses.
+    }
   }
 }
 
