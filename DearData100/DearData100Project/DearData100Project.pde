@@ -31,7 +31,13 @@ void draw () {
   for (int ring = 0; ring < 8; ring++){ //starting from the first ring the program will work up to the 8th ring to determine where a participant belongs. 
     int totalInRing = countResponsesInRing(ring); //calling the method whilst int totalRing will tell the method being called hopw many participants have been found.
     int position = 0; //this creates a counter to determine where on the ring each participant is placed  first participant is position 0 second is 1...
-    for (int j = 0; j< responses.size(); j++){; //creates an interger called j set its to 0 and repeats the loop while j is smaller than the number of responses.
+    for (int j = 0; j< responses.size(); j++){ //creates an interger called j set its to 0 and repeats the loop while j is smaller than the number of responses.
+      Response response = responses.get(j); //using the index j the program retrieves an individual participants response from the Array
+      int responseRing = getRingIndex(response.Screen_Time); // this line identifies which ring index corresponding to the ring index the participant belongs to based on their screen time
+      if (responseRing == ring) {//this line will check whether the participant belongs to the current ring 
+        drawResponse(response, position, totalInRing); //this calls the drawResponse method to draw the participant at their calculated position on the ring
+        position++; //moves to the next position around the ring for the next participant
+      }
     }
   }
 }
