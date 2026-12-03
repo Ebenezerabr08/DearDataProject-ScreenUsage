@@ -1,4 +1,3 @@
-
 // Creating my variables to store the centre position of the canvas
 float centreX;
 float centreY;
@@ -40,6 +39,7 @@ void draw () {
       }
     }
   }
+  drawEmotionKey();// calls the method to display the emotion key 
 }
 
 // I created a method to read the data from the CSV
@@ -168,9 +168,44 @@ color EmotionColour(String emotion) {
     return color(255,50,50); //returns red
   }
   
-  return color(0,200,255); //returns cyan›
+  return color(0); //returns black if none of the above emotions are applicable which shouldnt happen
 }
-    
+
+void drawEmotionKey(){   //creating a key method to draw a key near the top right of the canvas
+  float keyX = 850;
+  float keyY = 50;
+  fill(255);// sets the text colour to white over my dark background
+  textSize(18); //sets the font of the heading to 18
+  text("Emotion Key", keyX, keyY); //this displays the heading of my emotion key
+  
+  fill(255,200,0); //sets the colour to yellow for the circle to represent Happy
+  circle(keyX,keyY + 25, 12); //this draws the yellow circle 25 pixels below the heading
+  fill(255); // this sets the text colour to white so the label is visible
+  textSize(14);
+  text("Happy", keyX + 20, keyY + 30);// key+20 will move my text 20 pixels to the right of the circle so they dont overlap and 30 30 pixels away
+  
+  fill(0, 150, 255);
+  circle(keyX, keyY + 50, 12);
+  fill(255);
+  text("Relaxed", keyX + 20, keyY + 55);
+
+  fill(150, 150, 150);
+  circle(keyX, keyY + 75, 12);
+  fill(255);
+  text("Bored", keyX + 20, keyY + 80);
+
+  fill(150, 0, 255);
+  circle(keyX, keyY + 100, 12);
+  fill(255);
+  text("Anxious", keyX + 20, keyY + 105);
+
+  fill(255, 50, 50);
+  circle(keyX, keyY + 125, 12);
+  fill(255);
+  text("Stressed", keyX + 20, keyY + 130);
+
+}
+
 // Here I'm creating a class to represent any survey response
 class Response {
   int response_Id; //declaring all the attributes of my class and their data type
