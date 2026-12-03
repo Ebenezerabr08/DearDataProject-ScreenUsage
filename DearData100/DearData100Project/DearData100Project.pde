@@ -150,11 +150,27 @@ void drawResponse(Response response, int position, int totalInRing){
   float y = centreY + radius * sin(angle);
   
   //drawing the circle for the participants
-  fill(0, 200, 255);
+  fill(EmotionColour(response.emotion_during_usage));
   noStroke();
   circle(x, y, 12);
 }
 
+color EmotionColour(String emotion) {
+  if (emotion.equals("Happy")){
+    return color (255, 200, 0); //returns yellow
+  } else if (emotion.equals ("Relaxed")){
+    return color(0,150,255); //return blue
+  } else if (emotion.equals ("Bored")){
+    return color(150,150,150);  //returns grey
+  } else if (emotion.equals ("Anxious")){
+    return color(150,0,255);  // returns purple
+  } else if (emotion.equals ("Stressed")){
+    return color(255,50,50); //returns red
+  }
+  
+  return color(0,200,255); //returns cyan›
+}
+    
 // Here I'm creating a class to represent any survey response
 class Response {
   int response_Id; //declaring all the attributes of my class and their data type
