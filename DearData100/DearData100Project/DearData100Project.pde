@@ -4,14 +4,51 @@ float centreY;
 Table data; // The data variable will hold the columns and rows of my dataset
 float x; //float x and y will store the coordinates of each participants circle
 float y;
-
+PImage amazonLogo; //creating variables to store the app logo images that will be seen in the diagram
+PImage disneyLogo;
+PImage ebayLogo;
+PImage gmailLogo;
+PImage googleMapsLogo;
+PImage instagramLogo;
+PImage messagesLogo;
+PImage netflixLogo;
+PImage safariLogo;
+PImage snapchatLogo;
+PImage spotifyLogo;
+PImage tiktokLogo;
+PImage vintedLogo;
+PImage whatsappLogo;
+PImage youtubeLogo;
 //ive created an array to store all the objects in class 
 ArrayList<Response> responses = new ArrayList<Response>();
+
+
+
+
+ // ------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
 
 void setup () {
   size(1100, 1100); // This creates a square-shaped canvas with equal width and height.
   centreX = width/2;
   centreY = height/2;
+  amazonLogo = loadImage("logos/amazon.png"); //loading all the images into my setup
+  disneyLogo = loadImage("logos/disneyplus.png");
+  ebayLogo = loadImage("logos/ebay.png");
+  gmailLogo = loadImage("logos/gmail.png");
+  googleMapsLogo = loadImage("logos/googlemaps.png");
+  instagramLogo = loadImage("logos/instagram.png");
+  messagesLogo = loadImage("logos/messages.png");
+  netflixLogo = loadImage("logos/netflix.png");
+  safariLogo = loadImage("logos/safari.png");
+  snapchatLogo = loadImage("logos/snapchat.png");
+  spotifyLogo = loadImage("logos/spotify.png");
+  tiktokLogo = loadImage("logos/tiktok.png");
+  vintedLogo = loadImage("logos/vinted.png");
+  whatsappLogo = loadImage("logos/whatsapp.png");
+  youtubeLogo = loadImage("logos/youtube.png");
   loadData(); // Calling the method to read the data
 }
 
@@ -25,7 +62,7 @@ void draw () {
     float radius = getRingRadius(i); //this calls the getRingRadius() method to determine the distances and radius' between the circles
     int totalInRing = countResponsesInRing(i); //this will count how many paticipants belong to this ring 
     ellipse(centreX, centreY, radius * 2, radius * 2); //this draws one of the eight  rings on my canvas
-    
+
   }
   for (int ring = 0; ring < 8; ring++){ //starting from the first ring the program will work up to the 8th ring to determine where a participant belongs. 
     int totalInRing = countResponsesInRing(ring); //calling the method whilst int totalRing will tell the method being called hopw many participants have been found.
@@ -148,11 +185,16 @@ void drawResponse(Response response, int position, int totalInRing){
   //this will calculate the participants X and Y coordinates
   float x = centreX + radius * cos(angle);
   float y = centreY + radius * sin(angle);
-  
+
   //drawing the circle for the participants
   fill(EmotionColour(response.emotion_during_usage));
   noStroke();
   circle(x, y, 22);
+  PImage appLogo = getAppLogo(response.most_used_app);//getting the app logo for the app selected by the aprticipant in the survey
+    if (appLogo != null){ //this will check wether a logo exists before displaying it 
+      imageMode(CENTER); //if the image exists the logo willl be centered 
+      image(appLogo, x, y, 16, 16); //it displays it at the participants coordinates at a 16 by 16 pixels size
+    }
 }
 
 color EmotionColour(String emotion) {
@@ -174,10 +216,48 @@ color EmotionColour(String emotion) {
     return color (255, 105, 180); //returns pink
   } else if (emotion.equals ("Focused")) {
     return color (139, 70, 20); //returns brown
-      
+
   }
-      
+
   return color(0); //returns black if none of the above emotions are applicable which shouldnt happen
+}
+
+// This method identifies which app logo belongs to each response
+PImage getAppLogo(String app) { // this method identifies which app logo belongs to each response in the data
+
+  if (app.equals("Amazon")) { //all of these if statements and elif statements cbeck which app the participant sellected and returning its corresponding logo
+    return amazonLogo;
+  } else if (app.equals("Disney+")) {
+    return disneyLogo;
+  } else if (app.equals("eBay")) {
+    return ebayLogo;
+  } else if (app.equals("Gmail")) {
+    return gmailLogo;
+  } else if (app.equals("Google Maps")) {
+    return googleMapsLogo;
+  } else if (app.equals("Instagram")) {
+    return instagramLogo;
+  } else if (app.equals("iMessage")) {
+    return messagesLogo;
+  } else if (app.equals("Netflix")) {
+    return netflixLogo;
+  } else if (app.equals("Safari")) {
+    return safariLogo;
+  } else if (app.equals("Snapchat")) {
+    return snapchatLogo;
+  } else if (app.equals("Spotify")) {
+    return spotifyLogo;
+  } else if (app.equals("TikTok")) {
+    return tiktokLogo;
+  } else if (app.equals("Vinted")) {
+    return vintedLogo;
+  } else if (app.equals("WhatsApp")) {
+    return whatsappLogo;
+  } else if (app.equals("YouTube")) {
+    return youtubeLogo;
+  }
+
+  return null; //returns nothing if the app does not match any of the available logos
 }
 
 void drawEmotionKey(){   //creating a key method to draw a key near the top right of the canvas
