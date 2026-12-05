@@ -16,7 +16,7 @@ void setup () {
 }
 
 void draw () {
-  background(10); // This sets my background to a dark colour
+  background(255); // This sets my background to white
 
   noFill(); // Adding transparency to the circle
   stroke(0, 200, 255);
@@ -152,7 +152,7 @@ void drawResponse(Response response, int position, int totalInRing){
   //drawing the circle for the participants
   fill(EmotionColour(response.emotion_during_usage));
   noStroke();
-  circle(x, y, 12);
+  circle(x, y, 22);
 }
 
 color EmotionColour(String emotion) {
@@ -166,44 +166,72 @@ color EmotionColour(String emotion) {
     return color(150,0,255);  // returns purple
   } else if (emotion.equals ("Stressed")){
     return color(255,50,50); //returns red
+  } else if (emotion.equals ("Excited")) {
+    return color (255, 140, 0); //returns orange
+  } else if (emotion.equals ("Neutral")) {
+    return color (0, 180, 100); //returns dark green
+  } else if (emotion.equals ("Curious")) {
+    return color (255, 105, 180); //returns pink
+  } else if (emotion.equals ("Focused")) {
+    return color (139, 70, 20); //returns brown
+      
   }
-  
+      
   return color(0); //returns black if none of the above emotions are applicable which shouldnt happen
 }
 
 void drawEmotionKey(){   //creating a key method to draw a key near the top right of the canvas
-  float keyX = 850;
+  float keyX = 975;
   float keyY = 50;
-  fill(255);// sets the text colour to white over my dark background
+  fill(0);// sets the text colour to black over my white background
   textSize(18); //sets the font of the heading to 18
   text("Emotion Key", keyX, keyY); //this displays the heading of my emotion key
-  
+
   fill(255,200,0); //sets the colour to yellow for the circle to represent Happy
   circle(keyX,keyY + 25, 12); //this draws the yellow circle 25 pixels below the heading
-  fill(255); // this sets the text colour to white so the label is visible
+  fill(0); // this sets the text colour to black so the label is visible
   textSize(14);
-  text("Happy", keyX + 20, keyY + 30);// key+20 will move my text 20 pixels to the right of the circle so they dont overlap and 30 30 pixels away
-  
+  text("Happy", keyX + 20, keyY + 30);
+
   fill(0, 150, 255);
   circle(keyX, keyY + 50, 12);
-  fill(255);
+  fill(0);
   text("Relaxed", keyX + 20, keyY + 55);
 
   fill(150, 150, 150);
   circle(keyX, keyY + 75, 12);
-  fill(255);
+  fill(0);
   text("Bored", keyX + 20, keyY + 80);
 
   fill(150, 0, 255);
   circle(keyX, keyY + 100, 12);
-  fill(255);
+  fill(0);
   text("Anxious", keyX + 20, keyY + 105);
 
   fill(255, 50, 50);
   circle(keyX, keyY + 125, 12);
-  fill(255);
+  fill(0);
   text("Stressed", keyX + 20, keyY + 130);
 
+  fill(255, 140, 0);
+  circle(keyX, keyY + 150, 12);
+  fill(0);
+  text("Excited", keyX + 20, keyY + 155);
+
+  fill(0, 180, 100);
+  circle(keyX, keyY + 175, 12);
+  fill(0);
+  text("Neutral", keyX + 20, keyY + 180);
+
+  fill(255, 105, 180);
+  circle(keyX, keyY + 200, 12);
+  fill(0);
+  text("Curious", keyX + 20, keyY + 205);
+
+  fill(139, 70, 20);
+  circle(keyX, keyY + 225, 12);
+  fill(0);
+  text("Focused", keyX + 20, keyY + 230);
 }
 
 // Here I'm creating a class to represent any survey response
