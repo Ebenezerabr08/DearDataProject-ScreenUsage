@@ -5,7 +5,7 @@ float centreY;
 Table data; // The data variable will hold the columns and rows of my dataset
 float x; //float x and y will store the coordinates of each participants circle
 float y;
-
+boolean ShowAppKey = false; // ThIs boolean variable controls whether the app key is displayed on the canvas
 //ive created an array to store all the objects in class 
 ArrayList<Response> responses = new ArrayList<Response>();
 
@@ -49,9 +49,28 @@ void draw () {
       }
     }
   }
+  if (ShowAppKey) {
+    drawAppKey();
+  }
+  
   drawEmotionKey();// calls the method to display the emotion key 
+  fill (0,150, 255); //this sets the colour of the button to blue
+  rect(850, 1000, 200, 45); // this creates a rectangle shape and places it in possition
+  fill(255); //this changes the text colour to white within the button
+  textSize(15); 
+  textAlign(CENTER, CENTER); //this centres the text in the rectangle
+  text("View app key", 950, 1022); //this displays the label in the button that says view app key
+  textAlign(LEFT, BASELINE);// this resets the text alignment 
+
 }
 
+void mousePressed(){ //this method detects when the mouse is clicked
+  if (mouseX> 850 && mouseX< 1050 && //this if statement checks whether the mouse click is within the ap key button
+      mouseY> 1000 && mouseY < 1045) { //range of distance of coordinates where the button can be clicked
+        ShowAppKey = !ShowAppKey;//This changes showAppKeey button between true and false and allows the user to displacy or hide the app key.
+  }
+}
+      
 // I created a method to read the data from the CSV
 void loadData() {
   data = loadTable("responses.csv", "header");
@@ -291,6 +310,37 @@ void drawEmotionKey(){
   text("Focused", keyX + 20, keyY + 230);
 }
 
+void drawAppKey() { //this method displays the app key when the button is clicked
+  //here im creating the white background for the app key 
+  fill(255);
+  stroke(0);
+  rect(700, 300, 350, 440);
+  
+  //here im creating the app key heading
+  fill(0);
+  textSize(20);
+  textAlign(LEFT, BASELINE);
+  text("App Key", 700, 330);
+  
+  //lisiting all the app abbreviations and their names
+  textSize(15); //setting the font size of all the app abreviations 
+  text("TT - TikTok", 720, 370);
+  text("IG - Instagram", 720, 390);
+  text("SC - Snapchat", 720, 410);
+  text("WA - WhatsApp", 720, 430);
+  text("YT - YouTube", 720, 450);
+  text("NF - Netflix", 720, 470);
+  text("SP - Spotify", 720, 490);
+  text("D+ - Disney+", 720, 510);
+  text("AM - Amazon", 720, 530);
+  text("EB - eBay", 720, 550);
+  text("VI - Vinted", 720, 570);
+  text("IN - Internet", 720, 590);
+  text("GM - Google Maps", 720, 610);
+  text("GL - Gmail", 720, 630);
+  text("IM - iMessage", 720, 650);
+}
+  
 
 // Here I'm creating a class to represent any survey response
 class Response {
@@ -308,4 +358,5 @@ class Response {
     App_Purpose = purpose;
     emotion_during_usage = emotion;
   }
+  
 }
