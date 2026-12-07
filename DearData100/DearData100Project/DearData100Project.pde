@@ -235,19 +235,21 @@ color EmotionColour(String emotion) {
 
 
 
-void drawEmotionKey(){   //creating a key method to draw a key near the top right of the canvas
+
+void drawEmotionKey(){   
   float keyX = 975;
   float keyY = 50;
-  fill(0);// sets the text colour to white over my dark background
-  textSize(18); //sets the font of the heading to 18
-  text("Emotion Key", keyX, keyY); //this displays the heading of my emotion key
-  
-  fill(255,200,0); //sets the colour to yellow for the circle to represent Happy
-  circle(keyX,keyY + 25, 12); //this draws the yellow circle 25 pixels below the heading
-  fill(0); // this sets the text colour to white so the label is visible
+
+  fill(0);
+  textSize(18);
+  text("Emotion Key", keyX, keyY);
+
+  fill(255, 200, 0);
+  circle(keyX, keyY + 25, 12);
+  fill(0);
   textSize(14);
-  text("Happy", keyX + 20, keyY + 30);// key+20 will move my text 20 pixels to the right of the circle so they dont overlap and 30 30 pixels away
-  
+  text("Happy", keyX + 20, keyY + 30);
+
   fill(0, 150, 255);
   circle(keyX, keyY + 50, 12);
   fill(0);
@@ -268,7 +270,27 @@ void drawEmotionKey(){   //creating a key method to draw a key near the top righ
   fill(0);
   text("Stressed", keyX + 20, keyY + 130);
 
+  fill(255, 140, 0);
+  circle(keyX, keyY + 150, 12);
+  fill(0);
+  text("Excited", keyX + 20, keyY + 155);
+
+  fill(0, 180, 100);
+  circle(keyX, keyY + 175, 12);
+  fill(0);
+  text("Neutral", keyX + 20, keyY + 180);
+
+  fill(255, 105, 180);
+  circle(keyX, keyY + 200, 12);
+  fill(0);
+  text("Curious", keyX + 20, keyY + 205);
+
+  fill(139, 70, 20);
+  circle(keyX, keyY + 225, 12);
+  fill(0);
+  text("Focused", keyX + 20, keyY + 230);
 }
+
 
 // Here I'm creating a class to represent any survey response
 class Response {
