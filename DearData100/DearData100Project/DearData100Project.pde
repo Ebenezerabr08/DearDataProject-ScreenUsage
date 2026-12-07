@@ -1,24 +1,11 @@
+
 // Creating my variables to store the centre position of the canvas
 float centreX;
 float centreY;
 Table data; // The data variable will hold the columns and rows of my dataset
 float x; //float x and y will store the coordinates of each participants circle
 float y;
-PImage amazonLogo; //creating variables to store the app logo images that will be seen in the diagram
-PImage disneyLogo;
-PImage ebayLogo;
-PImage gmailLogo;
-PImage googleMapsLogo;
-PImage instagramLogo;
-PImage messagesLogo;
-PImage netflixLogo;
-PImage safariLogo;
-PImage snapchatLogo;
-PImage spotifyLogo;
-PImage tiktokLogo;
-PImage vintedLogo;
-PImage whatsappLogo;
-PImage youtubeLogo;
+
 //ive created an array to store all the objects in class 
 ArrayList<Response> responses = new ArrayList<Response>();
 
@@ -34,26 +21,12 @@ void setup () {
   size(1100, 1100); // This creates a square-shaped canvas with equal width and height.
   centreX = width/2;
   centreY = height/2;
-  amazonLogo = loadImage("logos/amazon.png"); //loading all the images into my setup
-  disneyLogo = loadImage("logos/disneyplus.png");
-  ebayLogo = loadImage("logos/ebay.png");
-  gmailLogo = loadImage("logos/gmail.png");
-  googleMapsLogo = loadImage("logos/googlemaps.png");
-  instagramLogo = loadImage("logos/instagram.png");
-  messagesLogo = loadImage("logos/messages.png");
-  netflixLogo = loadImage("logos/netflix.png");
-  safariLogo = loadImage("logos/safari.png");
-  snapchatLogo = loadImage("logos/snapchat.png");
-  spotifyLogo = loadImage("logos/spotify.png");
-  tiktokLogo = loadImage("logos/tiktok.png");
-  vintedLogo = loadImage("logos/vinted.png");
-  whatsappLogo = loadImage("logos/whatsapp.png");
-  youtubeLogo = loadImage("logos/youtube.png");
-  loadData(); // Calling the method to read the data
+  loadData();
+  
 }
 
 void draw () {
-  background(255); // This sets my background to white
+  background(255); // This sets my background to a white colour
 
   noFill(); // Adding transparency to the circle
   stroke(0, 200, 255);
@@ -189,12 +162,8 @@ void drawResponse(Response response, int position, int totalInRing){
   //drawing the circle for the participants
   fill(EmotionColour(response.emotion_during_usage));
   noStroke();
+
   circle(x, y, 22);
-  PImage appLogo = getAppLogo(response.most_used_app);//getting the app logo for the app selected by the aprticipant in the survey
-    if (appLogo != null){ //this will check wether a logo exists before displaying it 
-      imageMode(CENTER); //if the image exists the logo willl be centered 
-      image(appLogo, x, y, 16, 16); //it displays it at the participants coordinates at a 16 by 16 pixels size
-    }
 }
 
 color EmotionColour(String emotion) {
@@ -222,57 +191,21 @@ color EmotionColour(String emotion) {
   return color(0); //returns black if none of the above emotions are applicable which shouldnt happen
 }
 
-// This method identifies which app logo belongs to each response
-PImage getAppLogo(String app) { // this method identifies which app logo belongs to each response in the data
 
-  if (app.equals("Amazon")) { //all of these if statements and elif statements cbeck which app the participant sellected and returning its corresponding logo
-    return amazonLogo;
-  } else if (app.equals("Disney+")) {
-    return disneyLogo;
-  } else if (app.equals("eBay")) {
-    return ebayLogo;
-  } else if (app.equals("Gmail")) {
-    return gmailLogo;
-  } else if (app.equals("Google Maps")) {
-    return googleMapsLogo;
-  } else if (app.equals("Instagram")) {
-    return instagramLogo;
-  } else if (app.equals("iMessage")) {
-    return messagesLogo;
-  } else if (app.equals("Netflix")) {
-    return netflixLogo;
-  } else if (app.equals("Safari")) {
-    return safariLogo;
-  } else if (app.equals("Snapchat")) {
-    return snapchatLogo;
-  } else if (app.equals("Spotify")) {
-    return spotifyLogo;
-  } else if (app.equals("TikTok")) {
-    return tiktokLogo;
-  } else if (app.equals("Vinted")) {
-    return vintedLogo;
-  } else if (app.equals("WhatsApp")) {
-    return whatsappLogo;
-  } else if (app.equals("YouTube")) {
-    return youtubeLogo;
-  }
-
-  return null; //returns nothing if the app does not match any of the available logos
-}
 
 void drawEmotionKey(){   //creating a key method to draw a key near the top right of the canvas
   float keyX = 975;
   float keyY = 50;
-  fill(0);// sets the text colour to black over my white background
+  fill(0);// sets the text colour to white over my dark background
   textSize(18); //sets the font of the heading to 18
   text("Emotion Key", keyX, keyY); //this displays the heading of my emotion key
-
+  
   fill(255,200,0); //sets the colour to yellow for the circle to represent Happy
   circle(keyX,keyY + 25, 12); //this draws the yellow circle 25 pixels below the heading
-  fill(0); // this sets the text colour to black so the label is visible
+  fill(0); // this sets the text colour to white so the label is visible
   textSize(14);
-  text("Happy", keyX + 20, keyY + 30);
-
+  text("Happy", keyX + 20, keyY + 30);// key+20 will move my text 20 pixels to the right of the circle so they dont overlap and 30 30 pixels away
+  
   fill(0, 150, 255);
   circle(keyX, keyY + 50, 12);
   fill(0);
@@ -293,25 +226,6 @@ void drawEmotionKey(){   //creating a key method to draw a key near the top righ
   fill(0);
   text("Stressed", keyX + 20, keyY + 130);
 
-  fill(255, 140, 0);
-  circle(keyX, keyY + 150, 12);
-  fill(0);
-  text("Excited", keyX + 20, keyY + 155);
-
-  fill(0, 180, 100);
-  circle(keyX, keyY + 175, 12);
-  fill(0);
-  text("Neutral", keyX + 20, keyY + 180);
-
-  fill(255, 105, 180);
-  circle(keyX, keyY + 200, 12);
-  fill(0);
-  text("Curious", keyX + 20, keyY + 205);
-
-  fill(139, 70, 20);
-  circle(keyX, keyY + 225, 12);
-  fill(0);
-  text("Focused", keyX + 20, keyY + 230);
 }
 
 // Here I'm creating a class to represent any survey response
