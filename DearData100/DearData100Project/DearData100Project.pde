@@ -164,6 +164,48 @@ void drawResponse(Response response, int position, int totalInRing){
   noStroke();
 
   circle(x, y, 22);
+  fill(0);
+  textSize(8);
+  textAlign(CENTER, CENTER);
+  text(getAppLetters(response.most_used_app), x, y);
+  textAlign(LEFT, BASELINE);
+}
+
+String getAppLetters(String app) {
+
+  if (app.equals("TikTok")) { //if the app is Tiktok that the user uses most the program will return the abreviation TT
+    return "TT";
+  } else if (app.equals("Instagram")) {
+    return "IG";
+  } else if (app.equals("Snapchat")) {
+    return "SC";
+  } else if (app.equals("WhatsApp")) {
+    return "WA";
+  } else if (app.equals("YouTube")) {
+    return "YT";
+  } else if (app.equals("Netflix")) {
+    return "NF";
+  } else if (app.equals("Spotify")) {
+    return "SP";
+  } else if (app.equals("Disney+")) {
+    return "D+";
+  } else if (app.equals("Amazon")) {
+    return "AM";
+  } else if (app.equals("eBay")) {
+    return "EB";
+  } else if (app.equals("Vinted")) {
+    return "VI";
+  } else if (app.equals("Safari")) {
+    return "IN";
+  } else if (app.equals("Google Maps")) {
+    return "GM";
+  } else if (app.equals("Gmail")) {
+    return "GL";
+  } else if (app.equals("iMessage")) {
+    return "IM";
+  }
+
+  return "?"; //if no app 
 }
 
 color EmotionColour(String emotion) {
