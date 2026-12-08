@@ -5,6 +5,8 @@ float centreY;
 Table data; // The data variable will hold the columns and rows of my dataset
 float x; //float x and y will store the coordinates of each participants circle
 float y;
+float mouseDistance; //this variable stores the distance between the mouse cursor and the centre of the canvas
+int hoveredRing = -1; //this variable stores the currently hovered on ring. -1 meaning that the ring is selected and is making contact with the mouse. 
 boolean ShowAppKey = false; // ThIs boolean variable controls whether the app key is displayed on the canvas
 //ive created an array to store all the objects in class 
 ArrayList<Response> responses = new ArrayList<Response>();
@@ -27,7 +29,14 @@ void setup () {
 
 void draw () {
   background(255); // This sets my background to a white colour
-
+  mouseDistance = dist(mouseX, mouseY, centreX, centreY);//this will calculate the distance between the mouse cursor and the centre of the canvasd
+  hoveredRing = -1; //resets the hovered ring so the program can check the mouse position again
+  for (int i=0; i< 8; i++){ //creating a for loop that will loop through all eight rings to check whether the mouse is near one or making contact with one
+    float radius = getRingRadius(i); // this will obtain the radius of the current ring the mouse is near
+    if (abs(mouseDistance - radius) < 5) { //checking that the pixel is within 5 pixels of the ring
+      hoveredRing = i; //stores the index of the ring being hovered over so that a seperate method can display the key at the right ring.
+    }
+  }
   noFill(); // Adding transparency to the circle
   stroke(0, 200, 255);
  //my loop to draw all eight rings 
@@ -35,7 +44,12 @@ void draw () {
     float radius = getRingRadius(i); //this calls the getRingRadius() method to determine the distances and radius' between the circles
     int totalInRing = countResponsesInRing(i); //this will count how many paticipants belong to this ring 
     ellipse(centreX, centreY, radius * 2, radius * 2); //this draws one of the eight  rings on my canvas
-
+  
+  }
+  
+  drawScreenTimeLabel(); //calling the method to display the screen time Label 
+  if (ShowAppKey) {
+    drawAppKey();
   }
   for (int ring = 0; ring < 8; ring++){ //starting from the first ring the program will work up to the 8th ring to determine where a participant belongs. 
     int totalInRing = countResponsesInRing(ring); //calling the method whilst int totalRing will tell the method being called hopw many participants have been found.
@@ -53,7 +67,17 @@ void draw () {
     drawAppKey();
   }
   
+ //creating the main title in the centre of my data visualisation
+  fill(0); //adding white fill around the text
+  textSize(15); //setting the font
+  textAlign(CENTER, CENTER); //aligining the text in the centre of its coordinate
+  textFont(createFont("Cooper Black", 18)); //changes the text font to cooper black to give it a bold look
+  text("The Data", centreX, centreY-10); //the first line saying the data
+  text("Behind the Screen", centreX, centreY+10); //second line beneath it saying behind the screen
+  textAlign(LEFT, BASELINE);
+  
   drawEmotionKey();// calls the method to display the emotion key 
+  drawAppPurposeKey(); //displays the app purpose key
   fill (0,150, 255); //this sets the colour of the button to blue
   rect(850, 1000, 200, 45); // this creates a rectangle shape and places it in possition
   fill(255); //this changes the text colour to white within the button
@@ -180,8 +204,8 @@ void drawResponse(Response response, int position, int totalInRing){
 
   //drawing the circle for the participants
   fill(EmotionColour(response.emotion_during_usage));
-  noStroke();
-
+  stroke(AppPurposeColour(response.App_Purpose)); //creating an outline colour around each circle to represent 
+  strokeWeight(4); //makes the outline thicker and easier to see   
   circle(x, y, 22);
   fill(0);
   textSize(8);
@@ -264,49 +288,59 @@ void drawEmotionKey(){
   text("Emotion Key", keyX, keyY);
 
   fill(255, 200, 0);
+  noStroke();
   circle(keyX, keyY + 25, 12);
   fill(0);
+  noStroke();
   textSize(14);
   text("Happy", keyX + 20, keyY + 30);
 
   fill(0, 150, 255);
   circle(keyX, keyY + 50, 12);
   fill(0);
+  noStroke();
   text("Relaxed", keyX + 20, keyY + 55);
 
   fill(150, 150, 150);
   circle(keyX, keyY + 75, 12);
   fill(0);
+  noStroke();
   text("Bored", keyX + 20, keyY + 80);
 
   fill(150, 0, 255);
   circle(keyX, keyY + 100, 12);
   fill(0);
+  noStroke();
   text("Anxious", keyX + 20, keyY + 105);
 
   fill(255, 50, 50);
   circle(keyX, keyY + 125, 12);
   fill(0);
+  noStroke();
   text("Stressed", keyX + 20, keyY + 130);
 
   fill(255, 140, 0);
   circle(keyX, keyY + 150, 12);
   fill(0);
+  noStroke();
   text("Excited", keyX + 20, keyY + 155);
 
   fill(0, 180, 100);
   circle(keyX, keyY + 175, 12);
   fill(0);
+  noStroke();
   text("Neutral", keyX + 20, keyY + 180);
 
   fill(255, 105, 180);
   circle(keyX, keyY + 200, 12);
   fill(0);
+  noStroke();
   text("Curious", keyX + 20, keyY + 205);
 
   fill(139, 70, 20);
   circle(keyX, keyY + 225, 12);
   fill(0);
+  noStroke();
   text("Focused", keyX + 20, keyY + 230);
 }
 
@@ -340,9 +374,100 @@ void drawAppKey() { //this method displays the app key when the button is clicke
   text("GL - Gmail", 720, 630);
   text("IM - iMessage", 720, 650);
 }
-  
 
-// Here I'm creating a class to represent any survey response
+void drawScreenTimeLabel() { // Creating a method that displays the screen-time category when hovering over one of the rings
+
+  if (hoveredRing != -1) { // This if statement checks whether the mouse is currently hovering over a ring, where -1 indicates no ring is selected.
+    fill(0); // This sets the text colour to black
+    textSize(18); // Declaring a text size of 18
+    textAlign(CENTER, CENTER); // This centres the text
+    text(getScreenTimeCategory(hoveredRing), centreX, 50); // This will display the screen-time category
+    textAlign(LEFT, BASELINE); // This resets the text alignment
+  }
+}
+
+String getScreenTimeCategory(int ringIndex){
+  if (ringIndex ==0){
+    return "Less than 1 hour";
+  } else if (ringIndex ==1) {
+    return "1-2 hours";
+  } else if (ringIndex ==2) {
+    return "2-3 hours";
+  } else if (ringIndex ==3) {
+    return "3-4 hours";
+  } else if (ringIndex ==4) {
+    return "4-5 hours";
+  } else if (ringIndex ==5) {
+    return "5-6 hours";
+  } else if (ringIndex ==6) {
+    return "6-7 hours";
+  } else if (ringIndex ==7) {
+    return "7+ hours";
+  }
+  return "" ;//noothing to return
+}
+
+color AppPurposeColour(String purpose) {
+  if (purpose.equals("Communication")) { //checking whether the app purpose is communication
+    return color(255, 0, 0);
+  } else if (purpose.equals("Work")) {  // Checking whether the app purpose is work
+    return color(0, 0, 255); // Returns blue
+  } else if (purpose.equals("Entertainment")) {   // checking whether the app purpose is entertainment
+    return color(255, 165, 0); // Returns orange
+  } else if (purpose.equals("Shopping")) {   // checking whether the app purpose is Shopping
+    return color(0, 150, 0); // Returns green
+  } else if (purpose.equals("Finding information")) { // checking whether the app purpose is Finding information
+    return color(150, 0, 200); // Returns purple
+
+  // Checking whether the app purpose is Studying or learning
+  } else if (purpose.equals("Studying or learning")) {
+    return color(255, 200, 0); // Returns yellow
+  }
+
+  return color(0); // Returns black if no matching purpose is found
+}
+
+void drawAppPurposeKey() { // This method displays the key for the different app purpose outline colours
+  float keyX = 30; //placing my key in the top left of the screen
+  float keyY = 50;
+  fill(0);   // Creating the heading for the app purpose key
+  textSize(18);
+  text("App Purpose Key", keyX, keyY);
+
+  fill(255, 0, 0); // Red represents communication purpose
+  circle(keyX, keyY + 25, 12);
+  fill(0);
+  textSize(14);
+  text("Communication", keyX + 20, keyY + 30);
+
+  fill(0, 0, 255);   // blue represents work purpose
+  circle(keyX, keyY + 50, 12);
+  fill(0);
+  text("Work", keyX + 20, keyY + 55);
+
+  fill(255, 165, 0);   // orange represents entertainment purpose
+  circle(keyX, keyY + 75, 12);
+  fill(0);
+  text("Entertainment", keyX + 20, keyY + 80);
+
+  fill(0, 150, 0);   // green represents shopping purpose
+  circle(keyX, keyY + 100, 12);
+  fill(0);
+  text("Shopping", keyX + 20, keyY + 105);
+
+  fill(150, 0, 200);   // Purple represents finding information purpose
+  circle(keyX, keyY + 125, 12);
+  fill(0);
+  text("Finding information", keyX + 20, keyY + 130);
+
+  fill(255, 200, 0);   // yellow represents studying or learning purpose
+  circle(keyX, keyY + 150, 12);
+  fill(0);
+  text("Studying or learning", keyX + 20, keyY + 155);
+}
+
+
+//  I'm creating a class to represent any survey response
 class Response {
   int response_Id; //declaring all the attributes of my class and their data type
   String Screen_Time;
