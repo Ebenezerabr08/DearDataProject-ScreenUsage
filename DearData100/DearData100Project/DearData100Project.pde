@@ -20,7 +20,7 @@ ArrayList<Response> responses = new ArrayList<Response>();
 
 
 void setup () {
-  size(1100, 1100); // This creates a square-shaped canvas with equal width and height.
+  size(1100, 1200); // This creates a canvas with 1100 width and 1200 height.
   centreX = width/2;
   centreY = height/2;
   loadData();
@@ -145,9 +145,9 @@ int getRingIndex(String screenTime) {
 // This method calculates the radius of a ring based on its index
 float getRingRadius(int ringIndex) {
 
-  if (ringIndex == 0) {
+  if (ringIndex == 0) { // if the ring index is 0, the radius will be 100 pixels
     return 100;
-  } else if (ringIndex == 1) {
+  } else if (ringIndex == 1) { //if the ring index is 1 the radius will be greater at 150 pixels
     return 150;
   } else if (ringIndex == 2) {
     return 200;
@@ -163,7 +163,7 @@ float getRingRadius(int ringIndex) {
     return 450;
   }
 
-  return -1; //if the ring index is not valid -1 is returned
+  return -1; //if the ring index does not match any of the eight categories, it will return -1 to indicate invalid index
 }
 
 // This method counts how many responses belong to a particular ring
@@ -475,7 +475,7 @@ class Response {
   String App_Purpose;
   String emotion_during_usage;
 
-  // Creating a constructor to process each survey response, this will transfer a value from the constructor into the objects attributes
+  // Creating a constructor to process each survey response as an object, this will transfer a value from the constructor into the objects attributes
   Response(int id, String time, String app, String purpose, String emotion) {
     response_Id = id;
     Screen_Time = time; 
